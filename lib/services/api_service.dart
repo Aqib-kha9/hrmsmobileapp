@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/tour.dart';
 
 /// Central API service for communicating with the real backend.
 ///
@@ -262,6 +263,55 @@ class ApiService {
       message = body['message'] as String? ?? message;
     } catch (_) {}
     throw ApiException(message: message, statusCode: response.statusCode);
+  }
+
+  // ── Tour & Travel APIs ──────────────────────────────────────────
+
+  /// Fetch employee's tours list with optional status filter.
+  Future<List<Tour>> getMyTours({String? status}) async {
+    final path = (status != null && status.isNotEmpty && status.toLowerCase() != 'all')
+        ? '/attendance/tours/my-tours?status=$status'
+        : '/attendance/tours/my-tours';
+    final res = await getAuth(path);
+    if (res is List) {
+      return res.map((item) => Tour.fromJson(item as Map<String, dynamic>)).toList();
+    }
+    return [];
+  }
+
+  /// Request a new company tour.
+  Future<dynamic> requestTour({
+    required String title,
+    required String startDate,
+    required String endDate,
+    String? description,
+    String? fromLocation,
+    String? toLocation,
+    double? advanceAmount,
+  }) async {
+    return await postAuth('/attendance/tours/request', {
+      'title': title,
+      'startDate': startDate,
+      'endDate': endDate,
+      if (description != null && description.isNotEmpty) 'description': description,
+      if (fromLocation != null && fromLocation.isNotEmpty) 'fromLocation': fromLocation,
+      if (toLocation != null && toLocation.isNotEmpty) 'toLocation': toLocation,
+      if (advanceAmount != null && advanceAmount > 0) 'advanceAmount': advanceAmount,
+    });
+  }
+
+  /// Withdraw own pending tour request.
+  Future<dynamic> withdrawTour(int tourId) async {
+    return await patchAuth('/attendance/tours/$tourId/withdraw', {});
+  }
+
+  /// Check if the employee is currently active on tour today.
+  Future<Map<String, dynamic>> getTourStatus() async {
+    final res = await getAuth('/attendance/tour-status');
+    if (res is Map<String, dynamic>) {
+      return res;
+    }
+    return {'isOnTour': false, 'tour': null};
   }
 }
 

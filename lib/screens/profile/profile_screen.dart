@@ -12,6 +12,7 @@ import '../auth/login_screen.dart';
 import '../documents/documents_screen.dart';
 import '../letters/letters_screen.dart';
 import '../dashboard/holidays_screen.dart';
+import '../tour/tour_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -167,6 +168,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             child: Column(
               children: [
+                _buildActionTile(Icons.flight_takeoff_rounded, 'Company Tours & Travel', () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const TourScreen()),
+                  );
+                }),
+                const Divider(height: 1),
                 _buildActionTile(Icons.celebration_outlined, 'Holiday Calendar', () {
                   Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const HolidaysScreen()),
