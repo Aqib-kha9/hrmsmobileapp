@@ -10,11 +10,14 @@ import '../models/tour.dart';
 /// - Automatically attaches Bearer token to authenticated requests
 /// - Unwraps the { success, message, data } envelope from backend
 class ApiService {
-  /// Backend API URL.
-  /// Local backend running on the host machine.
-  /// Uses the host's LAN IP so a physical phone on the same WiFi can reach it.
-  /// For the Android emulator instead, use 'http://10.0.2.2:5000/api/v1'.
-  static String get baseUrl => 'https://api.apaarpulse.com/api/v1';
+  /// Production API URL pointing to the live client backend.
+  /// Can be overridden at build time using `--dart-define=API_URL=...` if needed.
+  static const String _defaultUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'https://api.apaarpulse.com/api/v1',
+  );
+
+  static String get baseUrl => _defaultUrl;
 
   String? _token;
   String? _refreshToken;
