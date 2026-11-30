@@ -6,6 +6,7 @@ import '../../providers/attendance_provider.dart';
 import '../../providers/dashboard_provider.dart';
 import '../../widgets/common/employee_avatar.dart';
 import '../../widgets/common/common_widgets.dart';
+import '../../models/employee.dart';
 import '../../models/document.dart';
 import '../../models/letter.dart';
 import '../auth/login_screen.dart';

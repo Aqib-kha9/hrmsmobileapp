@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import '../../config/theme/app_theme.dart';
 import '../../providers/dashboard_provider.dart';
 import '../../models/loans.dart';
-import '../../data/mock/mock_loans.dart';
 import '../../widgets/common/common_widgets.dart';
 
 class LoansScreen extends StatefulWidget {

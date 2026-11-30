@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../config/theme/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/dashboard_provider.dart';
+import '../../models/employee.dart';
 import 'dashboard_screen.dart';
 import '../attendance/attendance_screen.dart';
 import '../leave/leave_screen.dart';

@@ -283,14 +283,6 @@ class DashboardProvider extends ChangeNotifier {
     final h = m['total_hours'];
     final min = m['total_minutes'];
 
-    double parseDouble(dynamic val) {
-      if (val == null) return 0.0;
-      if (val is double) return val;
-      if (val is num) return val.toDouble();
-      if (val is String) return double.tryParse(val) ?? 0.0;
-      return 0.0;
-    }
-
     int parseInt(dynamic val) {
       if (val == null) return 0;
       if (val is int) return val;
@@ -620,7 +612,7 @@ class DashboardProvider extends ChangeNotifier {
     
     _myLoans = items.map((item) {
       if (item is! Map) return null;
-      final m = item as Map;
+      final m = item;
       final principal = _safeDouble(m['principal_amount']);
       final paidPct = _safeDouble(m['paid_percentage']);
       final totalPaid = principal * paidPct / 100;

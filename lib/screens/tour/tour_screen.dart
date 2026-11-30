@@ -386,8 +386,8 @@ class _TourScreenState extends State<TourScreen> {
         statusIcon = Icons.flight_takeoff_rounded;
         break;
       case 'approved':
-        statusBg = Colors.emerald.shade50;
-        statusText = Colors.emerald.shade800;
+        statusBg = Colors.green.shade50;
+        statusText = Colors.green.shade800;
         statusIcon = Icons.check_circle_outline;
         break;
       case 'pending':
@@ -397,8 +397,8 @@ class _TourScreenState extends State<TourScreen> {
         break;
       case 'rejected':
       case 'cancelled':
-        statusBg = Colors.rose.shade50;
-        statusText = Colors.rose.shade800;
+        statusBg = Colors.red.shade50;
+        statusText = Colors.red.shade800;
         statusIcon = Icons.cancel_outlined;
         break;
       case 'completed':
@@ -584,14 +584,14 @@ class _TourScreenState extends State<TourScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Colors.rose.shade50,
+                  color: Colors.red.shade50,
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.rose.shade200),
+                  border: Border.all(color: Colors.red.shade200),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.info_outline, size: 16, color: Colors.rose.shade800),
+                    Icon(Icons.info_outline, size: 16, color: Colors.red.shade800),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(
@@ -602,13 +602,13 @@ class _TourScreenState extends State<TourScreen> {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: Colors.rose.shade900,
+                              color: Colors.red.shade900,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             tour.rejectionReason!,
-                            style: TextStyle(fontSize: 12, color: Colors.rose.shade800),
+                            style: TextStyle(fontSize: 12, color: Colors.red.shade800),
                           ),
                         ],
                       ),
@@ -673,7 +673,7 @@ class _TourScreenState extends State<TourScreen> {
           Icon(Icons.flight_takeoff_rounded, size: 56, color: Colors.grey.shade400),
           const SizedBox(height: 16),
           Text(
-            _selectedFilter == 'All' ? 'No Tours Found' : 'No ${_selectedFilter} Tours',
+            _selectedFilter == 'All' ? 'No Tours Found' : 'No $_selectedFilter Tours',
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w700,

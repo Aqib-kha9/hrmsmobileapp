@@ -203,8 +203,4 @@ class _PayrollScreenState extends State<PayrollScreen> {
       if (mounted) setState(() => _isDownloading = false);
     }
   }
-
-  String _format(double value) {
-    return value.toStringAsFixed(0);
-  }
 }

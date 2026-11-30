@@ -47,6 +47,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: 24),
               _buildLeaveSection(dashboard),
             ],
+            if (employee?.isPayrollAllowedEffective ?? true) ...[
+              const SizedBox(height: 24),
+              _buildSalarySection(dashboard),
+            ],
             if (employee?.isLoansAllowedEffective ?? true) ...[
               const SizedBox(height: 24),
               _buildLoanSection(dashboard),

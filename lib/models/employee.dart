@@ -164,6 +164,7 @@ class Employee {
     bool? esicApplicable,
     String? pfContributionMode,
     String? esicContributionMode,
+    List<String>? permissions,
     bool? isAttendanceAllowed,
     bool? isLeaveAllowed,
     bool? isPayrollAllowed,
